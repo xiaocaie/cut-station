@@ -13,6 +13,13 @@
       "script",
       "delivery"
     ],
+    "tutorial_subtitles": [
+      "intake",
+      "inventory",
+      "script",
+      "srt",
+      "delivery"
+    ],
     "subtitles": [
       "intake",
       "srt",
@@ -398,6 +405,14 @@
       "docs": [
         "references/export-audio-reliability.md"
       ]
+    },
+    "three_openings": {
+      "stages": ["intake", "script", "voice_input", "jianying_voice", "audio_timing", "srt", "rough_edit", "motion_sound_plan", "polish", "review", "export", "delivery"],
+      "docs": ["references/three-openings.md"]
+    },
+    "no_decorative_braces": {
+      "stages": ["motion_sound_plan", "polish", "review"],
+      "docs": ["SKILL.md"]
     },
     "publishing": {
       "stages": [

@@ -132,6 +132,40 @@ class GateTests(unittest.TestCase):
         self.call("run", "--stage", "intake", "--", sys.executable, "-c", f"open({str(marker)!r},'w').write('bad')", expected=1)
         self.assertFalse(marker.exists())
 
+    def test_tutorial_subtitles_keeps_source_review_and_requires_captions(self):
+        self.state_file = self.root / "tutorial.json"
+        self.call("init", "--mode", "tutorial_subtitles", "--voice", "none", "--subtitles", "none", expected=1)
+        self.assertFalse(self.state_file.exists())
+        self.call("init", "--mode", "tutorial_subtitles", "--voice", "none")
+        self.assertEqual(self.state()["route"], ["intake", "inventory", "script", "srt", "delivery"])
+        self.finish("intake")
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            guard.prerequisites(self.state(), "srt", self.manifest)
+        self.finish("inventory")
+        self.finish("script")
+        captions = self.root / "tutorial.srt"
+        captions.write_text("1\n00:00:00,000 --> 00:00:02,000\n先打开项目\n", encoding="utf-8")
+        self.finish("srt", [{"role": "srt", "path": str(captions)}])
+        self.finish("delivery")
+        self.state_file = self.root / "existing.json"
+        self.call("init", "--mode", "subtitles", "--voice", "existing")
+        self.assertEqual(self.state()["route"], ["intake", "srt", "delivery"])
+
+    def test_brace_exclusion_is_opt_in_and_scoped_to_the_effect(self):
+        self.quality_fixture(mode="preview", collect=False, render=False)
+        plan = guard.load(self.plan_path)
+        plan["cards"][0]["id"] = "BraceExpand"
+        plan["sections"][0]["card_ids"] = ["BraceExpand"]
+        guard.save(self.plan_path, plan)
+        state = self.state()
+        quality.design(state, self.plan_path, "fixture-editor")
+        state["features"].append("no_decorative_braces")
+        with self.assertRaisesRegex(ValueError, "brace-expand"):
+            quality.design(state, self.plan_path, "fixture-editor")
+        with self.assertRaisesRegex(ValueError, "brace-expand"):
+            quality.reject_decorative_braces({"id":"title", "implementation":"effects/brace-expand/index.js"})
+        quality.reject_decorative_braces({"id":"code-sample", "text":"const a = { value: 2 }"})
+
     def test_cannot_decide_before_reading(self):
         path = self.root / "decisions.json"
         guard.save(path, [{"rule":"SCOPE","action":"先写一个足够长的行动但是没有读取资料","verification":"检查输出内容与文件但是仍然缺少阅读证据"}])

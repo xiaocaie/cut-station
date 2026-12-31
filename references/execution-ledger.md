@@ -4,7 +4,7 @@
 
 ## 1 范围和约束
 
-先承接最新对话、已有工程与确认稿。路线：script只写稿、subtitles只做字幕、voice_input仅准备整段配音输入、voice整段配音及字幕、full正式整片、preview仅预览、edit已有片改版、font_only只改字体、export仅导出，asset_package仅素材包。依据本轮实际交付选，不把“完整流程”自动理解成必须发布。原声用existing，无旁白用none；禁止为证明调用技能新增TTS/ASR。
+先承接最新对话、已有工程与确认稿。路线：script只写稿、tutorial_subtitles用录屏为新教程写稿并交字幕、subtitles给现有成片或定稿配字幕、voice_input仅准备整段配音输入、voice整段配音及字幕、full正式整片、preview仅预览、edit已有片改版、font_only只改字体、export仅导出，asset_package仅素材包。依据本轮实际交付选，不把“完整流程”自动理解成必须发布。原声用existing，无旁白用none；禁止为证明调用技能新增TTS/ASR。
 
 每条用户要求记录 `id / requirement / stages / scope / evidence / supersedes`，保护项按文件/轨道/文本/时间段明确。三条长期硬规始终判断适用范围，只有无相关输出才标不适用并写依据。优先级为最新具体指令→已确认稿件/保护项→技能默认→其他技能通用风格，且服从系统/开发者和真实授权。相冲突的旧要求记录supersedes，不能把某段无音效变成全片永久禁声。
 

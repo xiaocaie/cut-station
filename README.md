@@ -54,6 +54,14 @@ Attach the recordings, images, and slides, or share their local paths. Add any e
 | Files to keep editing | The editable project, subtitle and narration files, and a list of source assets. |
 | A series of videos | A shared visual style and export profile, with a separate preview and final file for each video. |
 
+### Three openings, one shared body
+
+Single-video production remains the default. Explicitly request [three-opening mode](references/three-openings.md) for the current project with “使用三开头模式”. Provide three openings and the common body, or ask for a script first.
+
+Each opening runs up to the first line of the common body. The lengths can differ. Name a concrete viewer problem in the first three seconds, then show the relevant feature. Record A with the body and B and C as separate openings. Revise a single opening without regenerating the others. Review every new cut independently.
+
+Use [tutorial_subtitles](references/script-subtitles.md) for a new walkthrough written from a recording. Keep the existing subtitle workflow for an approved script or cut. Projects can also exclude decorative brace effects on request.
+
 ## Tools and requirements
 
 For writing, you only need the skill and the source material. For editing and export, your agent needs local file and command access, FFmpeg/ffprobe, and a renderer for the chosen route. For Jianying narration, it also needs access to the desktop app; availability, voices, and export options depend on the app and account.

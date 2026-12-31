@@ -44,6 +44,18 @@ def applies(state, stage):
     return state.get("mode") in VISUAL_MODES and stage in STAGE_STATES
 
 
+def reject_decorative_braces(card):
+    # Opt-in editing preference. Match selected effect identities, never source code punctuation.
+    names = [str(card.get("id", ""))]
+    for field in ("card", "implementation"):
+        path = Path(str(card.get(field) or ""))
+        names.extend([path.stem, path.parent.name])
+    for name in names:
+        slug = "".join(c for c in name.casefold() if c.isalnum())
+        if slug == "braceexpand":
+            raise ValueError("当前剪辑要求禁用装饰花括号 brace-expand，请保留文字并移除两侧装饰与起笔。")
+
+
 def number(value, label):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
         raise ValueError(f"无效数字：{label}")
@@ -88,6 +100,8 @@ def design(state, plan_path, creator):
     cards = plan.get("cards", [])
     card_map, conditional, implementations = {}, [], set()
     for c in cards:
+        if "no_decorative_braces" in state.get("features", []):
+            reject_decorative_braces(c)
         key = c.get("id")
         if not key or key in card_map or c.get("adoption") != "implemented":
             raise ValueError("镜头卡必须有唯一ID并明确落实；candidate/partial不计入覆盖")
